@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 900" role="img" aria-label="Abstract dashboard preview">
+  <rect width="1200" height="900" fill="#F2F7F8"/>
+  <rect x="0" y="0" width="250" height="900" fill="#0E4B5A"/>
+  <circle cx="70" cy="80" r="20" fill="#F6C6A4"/>
+  <rect x="48" y="140" width="154" height="12" rx="6" fill="#F2F7F8" opacity=".85"/>
+  <rect x="48" y="190" width="110" height="10" rx="5" fill="#F2F7F8" opacity=".4"/>
+  <rect x="48" y="228" width="130" height="10" rx="5" fill="#F2F7F8" opacity=".4"/>
+  <rect x="48" y="266" width="94" height="10" rx="5" fill="#F2F7F8" opacity=".4"/>
+  <rect x="310" y="80" width="280" height="18" rx="9" fill="#0E4B5A" opacity=".85"/>
+  <rect x="310" y="122" width="180" height="10" rx="5" fill="#5C7880" opacity=".5"/>
+  <rect x="310" y="180" width="250" height="170" rx="18" fill="#FFFFFF"/>
+  <rect x="600" y="180" width="250" height="170" rx="18" fill="#FFFFFF"/>
+  <rect x="890" y="180" width="250" height="170" rx="18" fill="#FCE9DC"/>
+  <rect x="338" y="212" width="90" height="9" rx="4.5" fill="#0E4B5A" opacity=".4"/>
+  <rect x="338" y="246" width="130" height="26" rx="8" fill="#0E4B5A"/>
+  <rect x="628" y="212" width="90" height="9" rx="4.5" fill="#0E4B5A" opacity=".4"/>
+  <rect x="628" y="246" width="100" height="26" rx="8" fill="#F6C6A4"/>
+  <rect x="918" y="212" width="90" height="9" rx="4.5" fill="#0E4B5A" opacity=".4"/>
+  <rect x="918" y="246" width="112" height="26" rx="8" fill="#0E4B5A"/>
+  <rect x="310" y="390" width="830" height="420" rx="18" fill="#FFFFFF"/>
+  <g stroke="#0E4B5A" stroke-opacity=".1" stroke-width="2">
+    <line x1="350" y1="470" x2="1100" y2="470"/>
+    <line x1="350" y1="560" x2="1100" y2="560"/>
+    <line x1="350" y1="650" x2="1100" y2="650"/>
+    <line x1="350" y1="740" x2="1100" y2="740"/>
+  </g>
+  <path d="M350 700 C440 690 470 590 550 610 C630 630 660 500 740 520 C820 540 860 430 940 450 C1000 465 1040 400 1100 420"
+        fill="none" stroke="#0E4B5A" stroke-width="8" stroke-linecap="round"/>
+  <path d="M350 760 C450 750 480 700 560 710 C650 720 680 620 760 640 C850 660 890 570 970 590 C1030 605 1060 550 1100 560"
+        fill="none" stroke="#F6C6A4" stroke-width="8" stroke-linecap="round"/>
+  <circle cx="940" cy="450" r="12" fill="#F6C6A4" stroke="#FFFFFF" stroke-width="5"/>
+</svg>
