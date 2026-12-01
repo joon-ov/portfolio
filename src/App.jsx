@@ -1,55 +1,27 @@
 import { useEffect, useRef, useState } from 'react'
-import { navItems, profile, projects, skillGroups } from './data.js'
+import {
+  BrowserRouter,
+  Link,
+  NavLink,
+  Navigate,
+  Route,
+  Routes,
+  useLocation,
+} from 'react-router-dom'
+import {
+  contactFormAccessKey,
+  heroTags,
+  navItems,
+  profile,
+  projects,
+  skillGroups,
+} from './data.js'
 
-const sectionIds = navItems.map((item) => item.id)
+const web3formsEndpoint = 'https://api.web3forms.com/submit'
 
 /* ---------------------------------- hooks --------------------------------- */
 
-function useScrollProgress() {
-  const [progress, setProgress] = useState(0)
-
-  useEffect(() => {
-    const update = () => {
-      const max = document.documentElement.scrollHeight - window.innerHeight
-      setProgress(max > 0 ? (window.scrollY / max) * 100 : 0)
-    }
-    update()
-    window.addEventListener('scroll', update, { passive: true })
-    window.addEventListener('resize', update)
-    return () => {
-      window.removeEventListener('scroll', update)
-      window.removeEventListener('resize', update)
-    }
-  }, [])
-
-  return progress
-}
-
-function useActiveSection(ids) {
-  const [active, setActive] = useState(ids[0])
-
-  useEffect(() => {
-    const observer = new IntersectionObserver(
-      (entries) => {
-        const visible = entries
-          .filter((entry) => entry.isIntersecting)
-          .sort((a, b) => b.intersectionRatio - a.intersectionRatio)
-        if (visible.length) setActive(visible[0].target.id)
-      },
-      { rootMargin: '-35% 0px -55% 0px', threshold: [0, 0.25, 0.5, 1] },
-    )
-
-    ids.forEach((id) => {
-      const element = document.getElementById(id)
-      if (element) observer.observe(element)
-    })
-    return () => observer.disconnect()
-  }, [ids])
-
-  return active
-}
-
-function Reveal({ as: Tag = 'div', className = '', delay = 0, children }) {
+function Reveal({ as: Tag = 'div', className = '', delay = 0, children, ...props }) {
   const ref = useRef(null)
 
   useEffect(() => {
@@ -73,6 +45,7 @@ function Reveal({ as: Tag = 'div', className = '', delay = 0, children }) {
       ref={ref}
       className={`reveal ${className}`.trim()}
       style={{ '--reveal-delay': `${delay}ms` }}
+      {...props}
     >
       {children}
     </Tag>
@@ -81,9 +54,11 @@ function Reveal({ as: Tag = 'div', className = '', delay = 0, children }) {
 
 /* -------------------------------- components ------------------------------- */
 
-function Navigation({ active }) {
+function Navigation() {
   const [open, setOpen] = useState(false)
   const [scrolled, setScrolled] = useState(false)
+  const { pathname } = useLocation()
+  const overLight = pathname === '/projects'
 
   useEffect(() => {
     const update = () => setScrolled(window.scrollY > 24)
@@ -93,35 +68,42 @@ function Navigation({ active }) {
   }, [])
 
   return (
-    <header className={`site-header ${scrolled ? 'is-scrolled' : ''}`}>
+    <header
+      className={`site-header ${overLight ? 'site-header--light' : ''} ${
+        overLight && scrolled ? 'is-scrolled' : ''
+      }`}
+    >
       <nav className="nav container" aria-label="Main navigation">
-        <a className="nav__brand" href="#home" onClick={() => setOpen(false)}>
+        <Link className="nav__brand" to="/" onClick={() => setOpen(false)}>
           <span className="nav__mark" aria-hidden="true" />
           <span>{profile.name}</span>
-        </a>
+        </Link>
 
         <ul className={`nav__links ${open ? 'is-open' : ''}`}>
           {navItems.map((item) => (
-            <li key={item.id}>
-              <a
-                href={`#${item.id}`}
-                className={active === item.id ? 'is-active' : ''}
-                aria-current={active === item.id ? 'page' : undefined}
+            <li key={item.path}>
+              <NavLink
+                to={item.path}
+                end={item.path === '/'}
+                className={({ isActive }) => (isActive ? 'is-active' : '')}
                 onClick={() => setOpen(false)}
               >
                 {item.label}
-              </a>
+              </NavLink>
             </li>
           ))}
-          <li className="nav__mobile-cta">
-            <a className="button button--small" href="#contact" onClick={() => setOpen(false)}>
-              Let's talk
-            </a>
-          </li>
         </ul>
 
-        <a className="button button--small nav__cta" href="#contact">
-          Let's talk
+        <a
+          className="nav__instagram"
+          href="https://instagram.com/your-profile"
+          target="_blank"
+          rel="noreferrer"
+          aria-label="Instagram"
+        >
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M12 2.16C5.09 2.16 2 5.25 2 12.36c0 7.11 3.09 10.2 7.11 10.2 4 0 7.11-3.09 7.11-10.2 0-7.11-3.09-10.2-7.11-10.2m0 2c5.66 0 10.24 4.58 10.24 10.24 0 5.66-4.58 10.24-10.24 10.24C6.36 22.6 1.79 18.02 1.79 12.36c0-5.66 4.57-10.24 10.21-10.24m0 1.85c-4.61 0-8.39 3.78-8.39 8.39s3.78 8.39 8.39 8.39c4.61 0 8.39-3.78 8.39-8.39s-3.77-8.39-8.39-8.39m0 16.68c-4.58 0-8.31-3.73-8.31-8.29s3.73-8.29 8.31-8.29c4.58 0 8.31 3.73 8.31 8.29s-3.73 8.29-8.31 8.29m0-14.5c-3.51 0-6.35 2.84-6.35 6.35s2.84 6.35 6.35 6.35 6.35-2.84 6.35-6.35-2.84-6.35-6.35-6.35z" fill="currentColor"/>
+          </svg>
         </a>
 
         <button
@@ -139,9 +121,154 @@ function Navigation({ active }) {
   )
 }
 
+function ContactForm() {
+  const [status, setStatus] = useState('idle')
+  const [errorMessage, setErrorMessage] = useState('')
+  const [phase, setPhase] = useState('')
+  const formRef = useRef(null)
+
+  async function handleSubmit(event) {
+    event.preventDefault()
+    const form = event.currentTarget
+    setStatus('sending')
+    setErrorMessage('')
+
+    try {
+      const response = await fetch(web3formsEndpoint, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+        body: JSON.stringify({
+          access_key: contactFormAccessKey,
+          subject: `New message from ${profile.name} portfolio`,
+          from_name: profile.name,
+          ...Object.fromEntries(new FormData(form)),
+        }),
+      })
+
+      const data = await response.json().catch(() => null)
+      if (!response.ok || !data?.success) {
+        throw new Error(data?.message || data?.body?.message || 'Unable to send your message.')
+      }
+
+      setStatus('sent')
+      setPhase('drop')
+    } catch (error) {
+      setErrorMessage(error.message)
+      setStatus('error')
+    }
+  }
+
+  function handleAnimationEnd(event) {
+    if (event.target !== event.currentTarget) return
+    if (phase === 'drop') {
+      formRef.current?.reset()
+      setPhase('return')
+    } else if (phase === 'return') {
+      setPhase('')
+      setStatus('idle')
+    }
+  }
+
+  return (
+    <div
+      className={`hero__contact ${phase ? `hero__contact--${phase}` : ''}`}
+      id="contact"
+      onAnimationEnd={handleAnimationEnd}
+    >
+      <Reveal className="hero__contact-heading" delay={220}>
+        <div className="hero__contact-heading-row">
+          <span className="hero__contact-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24">
+              <path
+                d="M3.5 6.5A2.5 2.5 0 0 1 6 4h12a2.5 2.5 0 0 1 2.5 2.5v11A2.5 2.5 0 0 1 18 20H6a2.5 2.5 0 0 1-2.5-2.5v-11Z"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="1.6"
+              />
+              <path d="m4 6.5 8 6 8-6" fill="none" stroke="currentColor" strokeWidth="1.6" />
+            </svg>
+          </span>
+          <h2>Contact Me</h2>
+        </div>
+      </Reveal>
+
+      <Reveal delay={260}>
+        <form ref={formRef} className="contact__form" onSubmit={handleSubmit}>
+          <div className="contact__fields contact__fields--row">
+            <div className="contact__field">
+              <label htmlFor="contact-name">Name</label>
+              <input
+                id="contact-name"
+                name="name"
+                type="text"
+                autoComplete="name"
+                placeholder="Your name"
+                required
+              />
+            </div>
+
+            <div className="contact__field">
+              <label htmlFor="contact-email">Email</label>
+              <input
+                id="contact-email"
+                name="email"
+                type="email"
+                autoComplete="email"
+                placeholder="you@example.com"
+                required
+              />
+            </div>
+          </div>
+
+          <div className="contact__field">
+            <label htmlFor="contact-message">Message</label>
+            <textarea
+              id="contact-message"
+              name="message"
+              rows={5}
+              placeholder="Tell me a little about your idea..."
+              required
+            />
+          </div>
+
+          <button
+            className="button button--peach contact__submit"
+            type="submit"
+            disabled={status === 'sending' || phase !== ''}
+          >
+            {status === 'sending'
+              ? 'Sending…'
+              : phase !== ''
+                ? 'Sent!'
+                : status === 'error'
+                  ? 'Try again'
+                  : 'Send'}
+          </button>
+
+          {/* <p
+            className={`contact__status ${status === 'sent' ? 'contact__status--success' : ''} ${
+              status === 'error' ? 'contact__status--error' : ''
+            }`}
+            role="status"
+            aria-live="polite"
+          >
+            {status === 'sent' && 'Thanks! Your message is on its way.'}
+            {status === 'error' && (
+              <>
+                {errorMessage} Please try again or{' '}
+                <a href={`mailto:${profile.email}`}>email me directly</a>.
+              </>
+            )}
+          </p> */}
+        </form>
+      </Reveal>
+    </div>
+  )
+}
+
 function Hero() {
   return (
-    <section className="hero" id="home">
+    <section className="hero">
       <div className="hero__glow" aria-hidden="true" />
       <div className="hero__orbit hero__orbit--one" aria-hidden="true" />
       <div className="hero__orbit hero__orbit--two" aria-hidden="true" />
@@ -154,95 +281,74 @@ function Hero() {
           </Reveal>
 
           <Reveal as="h1" className="hero__title" delay={80}>
-            Hi, I'm <span>{profile.name}.</span>
+            {profile.name}.
           </Reveal>
 
           <Reveal as="p" className="hero__role" delay={140}>
             {profile.role}
           </Reveal>
 
-          <Reveal as="p" className="hero__headline" delay={200}>
+          <Reveal className="hero__tags" delay={180}>
+            {heroTags.map((tag) => (
+              <span key={tag}>{tag}</span>
+            ))}
+          </Reveal>
+
+          <Reveal as="p" className="hero__headline" delay={220}>
             {profile.headline} {profile.intro}
           </Reveal>
 
           <Reveal className="hero__actions" delay={260}>
-            <a className="button button--peach" href="#projects">
+            <Link className="button button--peach" to="/projects">
               View my work <span aria-hidden="true">↗</span>
-            </a>
-            <a className="button button--ghost" href="#contact">
-              Get in touch
-            </a>
+            </Link>
           </Reveal>
+
         </div>
 
-        <Reveal className="hero__aside" delay={180}>
-          <div className="hero__card">
-            <span className="hero__card-label">Based in</span>
-            <strong>{profile.location}</strong>
-            <span className="hero__card-divider" />
-            <span className="hero__card-label">Focus</span>
-            <strong>Frontend &amp; UI engineering</strong>
-            <div className="hero__card-stamp" aria-hidden="true">
-              ✳
-            </div>
-          </div>
+        <Reveal className="hero__shapes" delay={200} aria-hidden="true">
+          <span className="shape shape--blob" />
+          <span className="shape shape--ring shape--ring--outer" />
+          <span className="shape shape--ring shape--ring--inner" />
+          <span className="shape shape--dot shape--dot--one" />
+          <span className="shape shape--dot shape--dot--two" />
+          <span className="shape shape--dot shape--dot--three" />
+          <span className="shape shape--line shape--line--one" />
+          <span className="shape shape--line shape--line--two" />
         </Reveal>
       </div>
-
-      <a className="hero__scroll" href="#about" aria-label="Scroll to About section">
-        <span className="hero__scroll-line" aria-hidden="true" />
-        Scroll to explore
-      </a>
     </section>
   )
 }
 
-function About() {
+function Landing() {
   return (
-    <section className="section section--about" id="about">
-      <div className="container about__grid">
-        <div className="about__intro">
-          <Reveal className="eyebrow">01 / About</Reveal>
-          <Reveal as="h2" className="section__title" delay={60}>
-            A little about me
-          </Reveal>
-          <Reveal className="about__copy" delay={120}>
-            {profile.about.map((paragraph) => (
-              <p key={paragraph}>{paragraph}</p>
-            ))}
-          </Reveal>
-        </div>
+    <div className="hero-stage">
+      <Hero />
 
-        <div className="about__side">
-          <Reveal className="about__quote" delay={100}>
-            <span className="about__quote-mark" aria-hidden="true">
-              “
-            </span>
-            <p>Good design is invisible. Great engineering makes it feel effortless.</p>
-            <span className="about__quote-by">— My guiding principle</span>
-          </Reveal>
-
-          <Reveal className="stats" delay={160}>
-            {profile.stats.map((stat) => (
-              <div className="stats__item" key={stat.label}>
-                <strong>{stat.value}</strong>
-                <span>{stat.label}</span>
-              </div>
-            ))}
-          </Reveal>
+      <div className="hero-stats-bar">
+        <div className="container hero-stats-bar__inner">
+          {profile.stats.map((stat) => (
+            <div key={stat.label}>
+              <strong>{stat.value}</strong>
+              <span>{stat.label}</span>
+            </div>
+          ))}
         </div>
       </div>
-    </section>
+
+      <ContactForm />
+    </div>
   )
 }
 
 function Projects() {
   return (
-    <section className="section section--projects" id="projects">
+    <section className="section section--projects">
       <div className="container">
         <div className="section__header">
           <div>
-            <Reveal className="eyebrow">02 / Projects</Reveal>
+            <Reveal className="eyebrow">Projects</Reveal>
             <Reveal as="h2" className="section__title" delay={60}>
               Selected work
             </Reveal>
@@ -283,11 +389,11 @@ function Projects() {
 
 function Skills() {
   return (
-    <section className="section section--skills" id="skills">
+    <section className="section section--skills">
       <div className="container">
         <div className="section__header section__header--center">
           <div>
-            <Reveal className="eyebrow eyebrow--light">03 / Skills</Reveal>
+            <Reveal className="eyebrow eyebrow--light">Skills</Reveal>
             <Reveal as="h2" className="section__title section__title--light" delay={60}>
               What I work with
             </Reveal>
@@ -303,12 +409,30 @@ function Skills() {
             <Reveal className="skill-group" delay={index * 90} key={group.title}>
               <h3>{group.title}</h3>
               <ul>
-                {group.skills.map((skill) => (
-                  <li key={skill}>
-                    <span aria-hidden="true" />
-                    {skill}
-                  </li>
-                ))}
+                {group.skills.map((skill) =>
+                  typeof skill === 'string' ? (
+                    <li key={skill}>
+                      <span aria-hidden="true" />
+                      {skill}
+                    </li>
+                  ) : (
+                    <li key={skill.name}>
+                      <span className="skill-group__icons" aria-hidden="true">
+                        {skill.icons.map((icon) => (
+                          <img
+                            className={`skill-group__icon ${
+                              skill.animated ? 'skill-group__icon--animated' : ''
+                            }`}
+                            src={icon}
+                            alt=""
+                            key={icon}
+                          />
+                        ))}
+                      </span>
+                      {skill.name}
+                    </li>
+                  )
+                )}
               </ul>
             </Reveal>
           ))}
@@ -318,75 +442,33 @@ function Skills() {
   )
 }
 
-function Contact() {
-  return (
-    <section className="section section--contact" id="contact">
-      <div className="container contact__inner">
-        <Reveal className="eyebrow">04 / Contact</Reveal>
-        <Reveal as="h2" className="contact__title" delay={60}>
-          Let's build something <em>good</em> together.
-        </Reveal>
-        <Reveal as="p" className="contact__copy" delay={120}>
-          I'm always interested in hearing about new roles, collaborations, or interesting ideas.
-          Drop me a line and I'll get back to you soon.
-        </Reveal>
-
-        <Reveal className="contact__actions" delay={180}>
-          <a className="button button--teal" href={`mailto:${profile.email}`}>
-            Say hello <span aria-hidden="true">↗</span>
-          </a>
-          <a className="contact__email" href={`mailto:${profile.email}`}>
-            {profile.email}
-          </a>
-        </Reveal>
-
-        <Reveal className="contact__socials" delay={220}>
-          <a href={profile.github} target="_blank" rel="noreferrer">
-            GitHub <span aria-hidden="true">↗</span>
-          </a>
-          <a href={profile.linkedin} target="_blank" rel="noreferrer">
-            LinkedIn <span aria-hidden="true">↗</span>
-          </a>
-          <a href={profile.resume} target="_blank" rel="noreferrer">
-            Résumé <span aria-hidden="true">↗</span>
-          </a>
-        </Reveal>
-      </div>
-    </section>
-  )
-}
-
-function Footer() {
-  return (
-    <footer className="footer">
-      <div className="container footer__inner">
-        <span>
-          © {new Date().getFullYear()} {profile.name}. Built with care.
-        </span>
-        <a href="#home">Back to top ↑</a>
-      </div>
-    </footer>
-  )
-}
-
 /* ---------------------------------- app ------------------------------------ */
 
-export default function App() {
-  const active = useActiveSection(sectionIds)
-  const progress = useScrollProgress()
+function ScrollToTop() {
+  const { pathname } = useLocation()
 
+  useEffect(() => {
+    window.scrollTo(0, 0)
+    document.documentElement.dataset.page =
+      pathname === '/' ? 'home' : pathname === '/skills' ? 'skills' : 'projects'
+  }, [pathname])
+
+  return null
+}
+
+export default function App() {
   return (
-    <>
-      <div className="scroll-progress" style={{ width: `${progress}%` }} aria-hidden="true" />
-      <Navigation active={active} />
+    <BrowserRouter>
+      <ScrollToTop />
+      <Navigation />
       <main>
-        <Hero />
-        <About />
-        <Projects />
-        <Skills />
-        <Contact />
+        <Routes>
+          <Route path="/" element={<Landing />} />
+          <Route path="/projects" element={<Projects />} />
+          <Route path="/skills" element={<Skills />} />
+          <Route path="*" element={<Navigate to="/" replace />} />
+        </Routes>
       </main>
-      <Footer />
-    </>
+    </BrowserRouter>
   )
 }

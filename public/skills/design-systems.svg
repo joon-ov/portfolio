@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" role="img" aria-label="Animated design systems icon">
+  <style>
+    .cell { transform-box: fill-box; transform-origin: center; animation: build 2s ease-in-out infinite; }
+    .c1 { animation-delay: 0s; }
+    .c2 { animation-delay: .18s; }
+    .c3 { animation-delay: .36s; }
+    .c4 { animation-delay: .54s; }
+    @keyframes build { 0%, 100% { transform: scale(.72); opacity: .45; } 50% { transform: scale(1); opacity: 1; } }
+    @media (prefers-reduced-motion: reduce) { .cell { animation: none; opacity: 1; } }
+  </style>
+  <rect class="cell c1" x="3" y="3" width="8" height="8" rx="2" fill="none" stroke="#0E4B5A" stroke-width="1.5" />
+  <rect class="cell c2" x="13" y="3" width="8" height="8" rx="2" fill="#F6C6A4" />
+  <rect class="cell c3" x="3" y="13" width="8" height="8" rx="2" fill="#0E4B5A" />
+  <rect class="cell c4" x="13" y="13" width="8" height="8" rx="2" fill="none" stroke="#F6C6A4" stroke-width="1.5" />
+</svg>

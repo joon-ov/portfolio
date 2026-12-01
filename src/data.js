@@ -4,21 +4,16 @@
 // ---------------------------------------------------------------------------
 
 export const profile = {
-  name: 'Your Name',
-  role: 'Frontend Developer',
+  name: 'J.M. Pulido',
+  role: 'Web Developer',
   location: 'Your City, Country',
   availability: 'Available for new opportunities',
   headline: 'I build clean, thoughtful interfaces that feel effortless to use.',
   intro:
     'I turn ideas into fast, accessible web experiences — with an eye for detail and a bias toward simplicity.',
-  about: [
-    "I'm a frontend developer who cares about the small details: a crisp type scale, a button that responds instantly, and layouts that work on every screen. My focus is building interfaces that are both beautiful and genuinely usable.",
-    "I work comfortably across the stack, but my happy place is the space between design and code — translating visual ideas into responsive, performant React components.",
-    "Outside of work, you'll usually find me exploring new tools, sketching UI ideas, or refining my workflow.",
-  ],
   stats: [
-    { value: '3+', label: 'Years building for the web' },
-    { value: '15+', label: 'Projects shipped' },
+    { value: '1+', label: 'Years building for the web' },
+    { value: '4+', label: 'Personal Projects' },
     { value: '∞', label: 'Cups of coffee' },
   ],
   email: 'hello@example.com',
@@ -27,12 +22,20 @@ export const profile = {
   resume: '#',
 }
 
+export const heroTags = [
+  'UI/UX Design',
+  'Stack',
+  'Design Systems',
+  'Accessibility',
+]
+
+// Get a free access key at https://web3forms.com and paste it below.
+export const contactFormAccessKey = '0c798036-8e61-4632-b446-e540e65cd0ed'
+
 export const navItems = [
-  { id: 'home', label: 'Home' },
-  { id: 'about', label: 'About' },
-  { id: 'projects', label: 'Projects' },
-  { id: 'skills', label: 'Skills' },
-  { id: 'contact', label: 'Contact' },
+  { path: '/', label: 'Home' },
+  { path: '/projects', label: 'Projects' },
+  { path: '/skills', label: 'Skills' },
 ]
 
 export const projects = [
@@ -66,19 +69,59 @@ export const projects = [
     image: '/projects/project-3.svg',
     link: 'https://example.com',
   },
+  {
+    number: '04',
+    title: 'Project Four',
+    category: 'Mobile Experience',
+    description:
+      'A companion app concept with calm, card-based screens, thoughtful gestures, and a design system built for small viewports.',
+    tags: ['React Native', 'TypeScript', 'UI Motion'],
+    image: '/projects/project-4.svg',
+    link: 'https://example.com',
+  },
+  {
+    number: '05',
+    title: 'Project Five',
+    category: 'Landing Page',
+    description:
+      'A crisp marketing page for a fictional product, pairing bold type with abstract geometry and lightweight interactions.',
+    tags: ['Vite', 'CSS', 'JavaScript'],
+    image: '/projects/project-5.svg',
+    link: 'https://example.com',
+  },
 ]
 
 export const skillGroups = [
   {
-    title: 'Frontend',
-    skills: ['HTML & CSS', 'JavaScript', 'React', 'Next.js', 'TypeScript', 'Tailwind CSS'],
+    title: 'Stack',
+    skills: [
+      { name: 'HTML & CSS', icons: ['/skills/html5.svg', '/skills/css3.svg'] },
+      { name: 'JavaScript', icons: ['/skills/javascript.svg'] },
+      { name: 'React', icons: ['/skills/react.svg'] },
+      { name: 'Next.js', icons: ['/skills/nextdotjs.svg'] },
+      { name: 'TypeScript', icons: ['/skills/typescript.svg'] },
+      { name: 'Tailwind CSS', icons: ['/skills/tailwindcss.svg'] },
+      { name: 'Supabase', icons: ['/skills/supabase.svg'] },
+      { name: 'PostgreSQL', icons: ['/skills/postgresql.svg'] },
+    ],
   },
   {
     title: 'Craft',
-    skills: ['Responsive design', 'Accessibility', 'UI animation', 'Design systems', 'Performance'],
+    skills: [
+      { name: 'Responsive design', icons: ['/skills/responsive-design.svg'], animated: true },
+      { name: 'Accessibility', icons: ['/skills/accessibility.svg'], animated: true },
+      { name: 'UI animation', icons: ['/skills/ui-animation.svg'], animated: true },
+      { name: 'Design systems', icons: ['/skills/design-systems.svg'], animated: true },
+    ],
   },
   {
     title: 'Tools',
-    skills: ['Git & GitHub', 'Figma', 'Vite', 'npm', 'VS Code', 'Testing'],
+    skills: [
+      { name: 'Git & GitHub', icons: ['/skills/git.svg', '/skills/github.svg'] },
+      { name: 'Figma', icons: ['/skills/figma.svg'] },
+      { name: 'Vite', icons: ['/skills/vite.svg'] },
+      { name: 'npm', icons: ['/skills/npm.svg'] },
+      { name: 'VS Code', icons: ['/skills/visualstudiocode.svg'] },
+    ],
   },
 ]

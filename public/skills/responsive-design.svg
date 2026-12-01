@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" role="img" aria-label="Animated responsive design icon">
+  <style>
+    .screen { opacity: .35; transform-box: fill-box; transform-origin: center; animation: glow 2.4s ease-in-out infinite; }
+    .s1 { animation-delay: 0s; }
+    .s2 { animation-delay: -1.6s; }
+    .s3 { animation-delay: -.8s; }
+    .cursor { animation: travel 2.4s ease-in-out infinite; }
+    @keyframes glow { 0%, 100% { opacity: 1; transform: scale(1.04); } 33%, 66% { opacity: .35; transform: scale(1); } }
+    @keyframes travel {
+      0%, 100% { transform: translateX(0); opacity: 1; }
+      33% { transform: translateX(7.5px); opacity: 1; }
+      66% { transform: translateX(14.75px); opacity: 1; }
+    }
+    @media (prefers-reduced-motion: reduce) { .screen, .cursor { animation: none; } .screen { opacity: 1; } }
+  </style>
+  <g fill="none" stroke="#0E4B5A" stroke-width="1.5">
+    <rect class="screen s1" x="2" y="5" width="7" height="6" rx="1.2" />
+    <rect class="screen s2" x="10" y="4" width="6" height="9" rx="1.2" />
+    <rect class="screen s3" x="18" y="3" width="4.5" height="12" rx="1.2" />
+  </g>
+  <circle class="cursor" cx="5.5" cy="8" r="1.5" fill="#F6C6A4" />
+</svg>
