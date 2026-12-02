@@ -97,7 +97,7 @@ function Navigation() {
         <div className="nav__social">
         <a
           className="nav__icon"
-          href={profile.image}
+          href="https://www.flickr.com/photos/ronnyackerman667/6065510171"
           target="_blank"
           rel="noreferrer"
           aria-label="GitHub"
