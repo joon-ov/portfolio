@@ -20,6 +20,7 @@ export const profile = {
   github: 'https://github.com/your-username',
   linkedin: 'https://www.linkedin.com/in/your-profile',
   resume: '#',
+  image: '/meme.jpg',
 }
 
 export const heroTags = [
