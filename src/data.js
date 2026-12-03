@@ -5,7 +5,7 @@
 
 export const profile = {
   name: 'J.M. Pulido',
-  role: 'Web Developer',
+  role: 'Software Engineer | Web Developer',
   location: 'Your City, Country',
   availability: 'Available for new opportunities',
   headline: 'I build clean, thoughtful interfaces that feel effortless to use.',
@@ -42,23 +42,25 @@ export const navItems = [
 export const projects = [
   {
     number: '01',
-    title: 'Project One',
-    category: 'Web Application',
+    title: 'AI English Instructor',
+    category: 'AI Web Application',
     description:
-      'A responsive dashboard that helps teams track their goals in real time. Built with reusable components, clear data visualisation, and a focus on speed.',
-    tags: ['React', 'TypeScript', 'CSS'],
-    image: '/projects/project-1.svg',
-    link: 'https://example.com',
+      'A conversation partner for practicing English. Every reply opens with a correction and a plain-language explanation of any mistakes, then answers naturally. Ships as an installable app, powered by Gemini in production and a local Ollama model for development.',
+    tags: ['JavaScript', 'Node.js', 'Gemini API'],
+    image: '/projects/english-instructor-ai-assistant.png',
+    link: 'https://english-instructor-ai-assistant.vercel.app/',
+    personal: true,
   },
   {
     number: '02',
-    title: 'Project Two',
-    category: 'E-commerce Experience',
+    title: 'HOLA — Social App',
+    category: 'Social Platform',
     description:
-      'A modern storefront designed around a smooth browsing experience — from considered product cards to a streamlined checkout flow.',
-    tags: ['Next.js', 'Tailwind CSS', 'Stripe'],
-    image: '/projects/project-2.svg',
-    link: 'https://example.com',
+      'A full-stack social network with a photo-sharing feed, live online presence, one-to-one chat, and editable profiles. Authentication, image storage, and realtime data all run on Supabase.',
+    tags: ['Next.js', 'Supabase', 'Tailwind CSS', 'Realtime'],
+    image: '/projects/hola-social-app.png',
+    link: 'https://social-media-test-six.vercel.app/',
+    personal: true,
   },
   {
     number: '03',

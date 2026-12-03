@@ -378,6 +378,9 @@ function Projects() {
             <Reveal as="article" className="project-card" delay={index * 100} key={project.title}>
               <div className="project-card__media">
                 <img src={project.image} alt={`${project.title} preview`} loading="lazy" />
+                {project.personal && (
+                  <span className="project-card__badge">Personal project</span>
+                )}
                 <span className="project-card__number">{project.number}</span>
               </div>
               <div className="project-card__body">
