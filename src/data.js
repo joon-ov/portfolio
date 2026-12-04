@@ -8,9 +8,9 @@ export const profile = {
   role: 'Software Engineer | Web Developer',
   location: 'Your City, Country',
   availability: 'Available for new opportunities',
-  headline: 'I build clean, thoughtful interfaces that feel effortless to use.',
+  headline: 'I build clean and user-friendly interfaces that feel effortless to use.',
   intro:
-    'I turn ideas into fast, accessible web experiences — with an eye for detail and a bias toward simplicity.',
+    'I turn ideas into working web experiences, focusing on simple designs, good performance, and attention to detail.',
   stats: [
     { value: '1+', label: 'Years building for the web' },
     { value: '4+', label: 'Personal Projects' },
@@ -24,10 +24,10 @@ export const profile = {
 }
 
 export const heroTags = [
+  'Web Development',
   'UI/UX Design',
-  'Stack',
-  'Design Systems',
-  'Accessibility',
+  'Responsive Design',
+  'API Integration',
 ]
 
 // Get a free access key at https://web3forms.com and paste it below.
