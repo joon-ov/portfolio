@@ -242,20 +242,38 @@ button {
 .nav__brand {
   display: inline-flex;
   align-items: center;
-  gap: 12px;
+  justify-content: center;
   margin-right: auto;
-  font-size: 0.95rem;
-  font-weight: 750;
-  letter-spacing: -0.01em;
-  white-space: nowrap;
+  width: 44px;
+  height: 44px;
+  flex: 0 0 auto;
 }
 
 .nav__mark {
-  width: 12px;
-  height: 12px;
-  border-radius: 3px;
+  display: inline-block;
+  width: 16px;
+  height: 16px;
+  border-radius: 5px;
   background: var(--peach);
   transform: rotate(45deg);
+  box-shadow: 0 0 0 0 rgba(var(--peach-rgb), 0);
+  transition: box-shadow 0.35s ease, background 0.3s ease;
+}
+
+.nav__brand:hover .nav__mark,
+.nav__brand:focus-visible .nav__mark {
+  animation: nav-mark-spin 1s linear infinite;
+  background: var(--peach-bright);
+  box-shadow: 0 0 0 6px rgba(var(--peach-rgb), 0.16);
+}
+
+@keyframes nav-mark-spin {
+  from {
+    transform: rotate(45deg) scale(1.08);
+  }
+  to {
+    transform: rotate(405deg) scale(1.08);
+  }
 }
 
 .nav__links {

@@ -74,9 +74,8 @@ function Navigation() {
       }`}
     >
       <nav className="nav container" aria-label="Main navigation">
-        <Link className="nav__brand" to="/" onClick={() => setOpen(false)}>
+        <Link className="nav__brand" to="/" aria-label="Home" onClick={() => setOpen(false)}>
           <span className="nav__mark" aria-hidden="true" />
-          <span>{profile.name}</span>
         </Link>
 
         <ul className={`nav__links ${open ? 'is-open' : ''}`}>
