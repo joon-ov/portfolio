@@ -581,7 +581,7 @@ button {
 
 .hero-stats-bar {
   position: relative;
-  padding: 70px 0;
+  padding: 38px 0;
   background: var(--teal-deep);
 }
 
@@ -626,7 +626,7 @@ button {
 .hero__contact {
   position: absolute;
   right: max(28px, calc((100vw - 1180px) / 2));
-  bottom: 100px;
+  bottom: 65px;
   z-index: 5;
   width: min(530px, calc(100% - 56px));
   padding: 12px 24px 24px;
