@@ -116,6 +116,8 @@ export const skillGroups = [
       { name: 'Vite', icons: ['/skills/vite.svg'] },
       { name: 'npm', icons: ['/skills/npm.svg'] },
       { name: 'VS Code', icons: ['/skills/visualstudiocode.svg'] },
+      { name: 'OpenCode', icons: ['/skills/opencode.svg'] },
+      { name: 'Google Antigravity', icons: ['/skills/google-antigravity.svg'] },
     ],
   },
 ]
