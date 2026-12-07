@@ -17,7 +17,7 @@ export const profile = {
     { value: '∞', label: 'Cups of coffee' },
   ],
   email: 'hello@example.com',
-  github: 'https://github.com/your-username',
+  github: 'https://github.com/joon-ov',
   linkedin: 'https://www.linkedin.com/in/your-profile',
   resume: '#',
   image: '/meme.jpg',
