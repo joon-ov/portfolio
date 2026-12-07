@@ -129,16 +129,6 @@ portfolio/
 └── index.html
 ```
 
-The app uses `BrowserRouter`, so the host must serve `index.html` for unknown paths. Netlify and Cloudflare Pages can use `/* /index.html 200`; GitHub Pages needs a `404.html` fallback. On Vercel, add a rewrite so deep links such as `/projects` and `/skills` resolve correctly:
-
-**`vercel.json`**
-
-```json
-{
-  "rewrites": [{ "source": "/(.*)", "destination": "/index.html" }]
-}
-```
-
 ---
 
 ## Run it locally
