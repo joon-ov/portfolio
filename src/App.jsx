@@ -380,6 +380,9 @@ function Projects() {
                 {project.personal && (
                   <span className="project-card__badge">Personal project</span>
                 )}
+                {project.inDevelopment && (
+                  <span className="project-card__badge project-card__badge--muted">In development</span>
+                )}
                 <span className="project-card__number">{project.number}</span>
               </div>
               <div className="project-card__body">
@@ -391,9 +394,15 @@ function Projects() {
                     <li key={tag}>{tag}</li>
                   ))}
                 </ul>
-                <a className="project-card__link" href={project.link} target="_blank" rel="noreferrer">
-                  View project <span aria-hidden="true">↗</span>
-                </a>
+                {project.link && project.link !== '#' ? (
+                  <a className="project-card__link" href={project.link} target="_blank" rel="noreferrer">
+                    View project <span aria-hidden="true">↗</span>
+                  </a>
+                ) : (
+                  <span className="project-card__link project-card__link--muted" aria-disabled="true">
+                    In development
+                  </span>
+                )}
               </div>
             </Reveal>
           ))}

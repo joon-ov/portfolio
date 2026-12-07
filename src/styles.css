@@ -881,6 +881,12 @@ button {
   box-shadow: 0 8px 18px rgba(var(--teal-deep-rgb), 0.18);
 }
 
+.project-card__badge--muted {
+  background: rgba(var(--white-rgb), 0.92);
+  color: var(--muted);
+  box-shadow: none;
+}
+
 .project-card__body {
   display: flex;
   flex: 1;
@@ -944,6 +950,11 @@ button {
 
 .project-card__link:hover span {
   transform: translate(3px, -3px);
+}
+
+.project-card__link--muted {
+  color: var(--muted);
+  font-weight: 600;
 }
 
 /* --------------------------------- skills ---------------------------------- */
