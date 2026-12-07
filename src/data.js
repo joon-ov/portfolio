@@ -4,81 +4,120 @@
 // ---------------------------------------------------------------------------
 
 export const profile = {
-  name: 'Your Name',
-  role: 'Frontend Developer',
+  name: 'J.M. Pulido',
+  role: 'Software Engineer | Web Developer',
   location: 'Your City, Country',
   availability: 'Available for new opportunities',
-  headline: 'I build clean, thoughtful interfaces that feel effortless to use.',
+  headline: 'I build clean and user-friendly interfaces that feel effortless to use.',
   intro:
-    'I turn ideas into fast, accessible web experiences — with an eye for detail and a bias toward simplicity.',
-  about: [
-    "I'm a frontend developer who cares about the small details: a crisp type scale, a button that responds instantly, and layouts that work on every screen. My focus is building interfaces that are both beautiful and genuinely usable.",
-    "I work comfortably across the stack, but my happy place is the space between design and code — translating visual ideas into responsive, performant React components.",
-    "Outside of work, you'll usually find me exploring new tools, sketching UI ideas, or refining my workflow.",
-  ],
+    'I turn ideas into working web experiences, focusing on simple designs, good performance, and attention to detail.',
   stats: [
-    { value: '3+', label: 'Years building for the web' },
-    { value: '15+', label: 'Projects shipped' },
+    { value: '1+', label: 'Years building for the web' },
+    { value: '4+', label: 'Personal Projects' },
     { value: '∞', label: 'Cups of coffee' },
   ],
   email: 'hello@example.com',
-  github: 'https://github.com/your-username',
+  github: 'https://github.com/joon-ov',
   linkedin: 'https://www.linkedin.com/in/your-profile',
   resume: '#',
+  image: '/meme.jpg',
 }
 
+export const heroTags = [
+  'Web Development',
+  'UI/UX Design',
+  'Responsive Design',
+  'API Integration',
+]
+
+// Get a free access key at https://web3forms.com and paste it below.
+export const contactFormAccessKey = '0c798036-8e61-4632-b446-e540e65cd0ed'
+
 export const navItems = [
-  { id: 'home', label: 'Home' },
-  { id: 'about', label: 'About' },
-  { id: 'projects', label: 'Projects' },
-  { id: 'skills', label: 'Skills' },
-  { id: 'contact', label: 'Contact' },
+  { path: '/', label: 'Home' },
+  { path: '/projects', label: 'Projects' },
+  { path: '/skills', label: 'Skills' },
 ]
 
 export const projects = [
   {
     number: '01',
-    title: 'Project One',
-    category: 'Web Application',
+    title: 'AI English Instructor',
+    category: 'AI Web Application',
     description:
-      'A responsive dashboard that helps teams track their goals in real time. Built with reusable components, clear data visualisation, and a focus on speed.',
-    tags: ['React', 'TypeScript', 'CSS'],
-    image: '/projects/project-1.svg',
-    link: 'https://example.com',
+      'A web app for practicing English conversation, where the AI corrects your message, explains your mistakes, and then responds naturally.',
+    tags: ['JavaScript', 'Node.js', 'Gemini API'],
+    image: '/projects/english-instructor-ai-assistant.png',
+    link: 'https://english-instructor-ai-assistant.vercel.app/',
+    personal: true,
   },
   {
     number: '02',
-    title: 'Project Two',
-    category: 'E-commerce Experience',
+    title: 'HOLA — Social App',
+    category: 'Social Platform',
     description:
-      'A modern storefront designed around a smooth browsing experience — from considered product cards to a streamlined checkout flow.',
-    tags: ['Next.js', 'Tailwind CSS', 'Stripe'],
-    image: '/projects/project-2.svg',
-    link: 'https://example.com',
+      'A social web app for sharing posts and connecting with people online.',
+    tags: ['TypeScript', 'Tailwind CSS', 'Next.js', 'Supabase'],
+    image: '/projects/hola-social-app.png',
+    link: 'https://social-media-test-six.vercel.app/',
+    personal: true,
   },
   {
     number: '03',
-    title: 'Project Three',
-    category: 'Brand & Portfolio',
+    title: 'HALO',
+    category: 'Product Landing Page',
     description:
-      'A bold single-page site for a creative studio, pairing editorial typography with subtle motion to make the work the hero.',
+      'A landing page built to introduce and promote HALO product, a smart lunch box concept that keeps meals at the right temperature.',
     tags: ['HTML', 'CSS', 'JavaScript'],
-    image: '/projects/project-3.svg',
-    link: 'https://example.com',
+    image: '/projects/halo.png',
+    link: 'https://joon-ov.github.io/HALO/',
+    personal: true,
+  },
+  {
+    number: '04',
+    title: 'Coming Soon',
+    category: 'In Development',
+    description: 'A new project currently in development. Details will be added soon.',
+    tags: ['In Progress'],
+    image: '/projects/project-4.svg',
+    link: '#',
+    inDevelopment: true,
   },
 ]
 
 export const skillGroups = [
   {
-    title: 'Frontend',
-    skills: ['HTML & CSS', 'JavaScript', 'React', 'Next.js', 'TypeScript', 'Tailwind CSS'],
+    title: 'Stack',
+    skills: [
+      { name: 'HTML & CSS', icons: ['/skills/html5.svg', '/skills/css3.svg'] },
+      { name: 'JavaScript', icons: ['/skills/javascript.svg'] },
+      { name: 'React', icons: ['/skills/react.svg'] },
+      { name: 'Next.js', icons: ['/skills/nextdotjs.svg'] },
+      { name: 'TypeScript', icons: ['/skills/typescript.svg'] },
+      { name: 'Tailwind CSS', icons: ['/skills/tailwindcss.svg'] },
+      { name: 'Supabase', icons: ['/skills/supabase.svg'] },
+      { name: 'PostgreSQL', icons: ['/skills/postgresql.svg'] },
+    ],
   },
   {
     title: 'Craft',
-    skills: ['Responsive design', 'Accessibility', 'UI animation', 'Design systems', 'Performance'],
+    skills: [
+      { name: 'Responsive design', icons: ['/skills/responsive-design.svg'], animated: true },
+      { name: 'Accessibility', icons: ['/skills/accessibility.svg'], animated: true },
+      { name: 'UI animation', icons: ['/skills/ui-animation.svg'], animated: true },
+      { name: 'Design systems', icons: ['/skills/design-systems.svg'], animated: true },
+    ],
   },
   {
     title: 'Tools',
-    skills: ['Git & GitHub', 'Figma', 'Vite', 'npm', 'VS Code', 'Testing'],
+    skills: [
+      { name: 'Git & GitHub', icons: ['/skills/git.svg', '/skills/github.svg'] },
+      { name: 'Figma', icons: ['/skills/figma.svg'] },
+      { name: 'Vite', icons: ['/skills/vite.svg'] },
+      { name: 'npm', icons: ['/skills/npm.svg'] },
+      { name: 'VS Code', icons: ['/skills/visualstudiocode.svg'] },
+      { name: 'OpenCode', icons: ['/skills/opencode.svg'] },
+      { name: 'Google Antigravity', icons: ['/skills/google-antigravity.svg'] },
+    ],
   },
 ]

@@ -1,0 +1,75 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 420" width="1600" height="420" role="img" aria-labelledby="title desc">
+  <title id="title">J.M. Pulido — Software Engineer and Web Developer</title>
+  <desc id="desc">A teal banner with peach accents, the name J.M. Pulido, the role Software Engineer and Web Developer, and tags for web development, UI/UX design, responsive design and API integration.</desc>
+
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#052a34" />
+      <stop offset="0.55" stop-color="#083743" />
+      <stop offset="1" stop-color="#0e4b5a" />
+    </linearGradient>
+    <radialGradient id="glow" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#f6c6a4" stop-opacity="0.28" />
+      <stop offset="1" stop-color="#f6c6a4" stop-opacity="0" />
+    </radialGradient>
+    <linearGradient id="halo" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#f6c6a4" />
+      <stop offset="1" stop-color="#ffd7b8" />
+    </linearGradient>
+    <clipPath id="frame">
+      <rect width="1600" height="420" rx="0" />
+    </clipPath>
+  </defs>
+
+  <g clip-path="url(#frame)">
+    <rect width="1600" height="420" fill="url(#bg)" />
+    <circle cx="1390" cy="120" r="360" fill="url(#glow)" />
+
+    <!-- orbital line work -->
+    <g fill="none" stroke="#f6c6a4" stroke-opacity="0.28">
+      <circle cx="1330" cy="214" r="166" stroke-width="1.2" />
+      <circle cx="1330" cy="214" r="118" stroke-width="1.2" stroke-opacity="0.4" />
+      <circle cx="1330" cy="214" r="72" stroke-width="1.2" stroke-opacity="0.55" />
+      <path d="M1330 48v-24M1330 404v-24M1164 214h-24M1520 214h-24" stroke-linecap="round" />
+    </g>
+    <circle cx="1330" cy="214" r="46" fill="url(#halo)" />
+    <circle cx="1330" cy="214" r="18" fill="#083743" />
+    <circle cx="1462" cy="118" r="7" fill="#f6c6a4" />
+    <circle cx="1204" cy="304" r="5" fill="#f6c6a4" fill-opacity="0.8" />
+    <circle cx="1470" cy="316" r="3.5" fill="#f2f7f8" fill-opacity="0.65" />
+
+    <!-- identity -->
+    <g font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif">
+      <g transform="translate(80 62)">
+        <rect width="336" height="36" rx="18" fill="#f2f7f8" fill-opacity="0.07" stroke="#f6c6a4" stroke-opacity="0.45" />
+        <circle cx="22" cy="18" r="4" fill="#f6c6a4" />
+        <text x="40" y="23" fill="#f6c6a4" font-size="13" font-weight="600" letter-spacing="2.6">PORTFOLIO &#183; 2026</text>
+      </g>
+
+      <text x="74" y="214" fill="#f2f7f8" font-size="106" font-weight="700" letter-spacing="-3">J.M. Pulido</text>
+
+      <text x="80" y="264" fill="#f6c6a4" font-size="26" font-weight="500" letter-spacing="0.4">Software Engineer &#183; Web Developer</text>
+
+      <g transform="translate(80 302)">
+        <g>
+          <rect width="167" height="38" rx="19" fill="none" stroke="#f2f7f8" stroke-opacity="0.22" />
+          <text x="20" y="24" fill="#f2f7f8" fill-opacity="0.85" font-size="14" font-weight="500">Web Development</text>
+        </g>
+        <g transform="translate(179 0)">
+          <rect width="137" height="38" rx="19" fill="none" stroke="#f2f7f8" stroke-opacity="0.22" />
+          <text x="20" y="24" fill="#f2f7f8" fill-opacity="0.85" font-size="14" font-weight="500">UI/UX Design</text>
+        </g>
+        <g transform="translate(328 0)">
+          <rect width="183" height="38" rx="19" fill="none" stroke="#f2f7f8" stroke-opacity="0.22" />
+          <text x="20" y="24" fill="#f2f7f8" fill-opacity="0.85" font-size="14" font-weight="500">Responsive Design</text>
+        </g>
+        <g transform="translate(523 0)">
+          <rect width="163" height="38" rx="19" fill="none" stroke="#f2f7f8" stroke-opacity="0.22" />
+          <text x="20" y="24" fill="#f2f7f8" fill-opacity="0.85" font-size="14" font-weight="500">API Integration</text>
+        </g>
+      </g>
+
+      <text x="80" y="384" fill="#f2f7f8" fill-opacity="0.45" font-size="13" letter-spacing="2.2">CLEAN INTERFACES &#183; THOUGHTFUL DETAILS &#183; BUILT TO SHIP</text>
+    </g>
+  </g>
+</svg>
