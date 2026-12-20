@@ -75,11 +75,22 @@ export const projects = [
   },
   {
     number: '04',
+    title: 'WarmBite',
+    category: 'E-commerce Storefront',
+    description:
+      'A single-product storefront built to introduce and sell WarmBite, a smart heated lunch box.',
+    tags: ['Next.js', 'TypeScript', 'Stripe', 'Tailwind CSS'],
+    image: '/projects/warmbite.png',
+    link: 'https://warmbite-psi.vercel.app',
+    personal: true,
+  },
+  {
+    number: '05',
     title: 'Coming Soon',
     category: 'In Development',
     description: 'A new project currently in development. Details will be added soon.',
     tags: ['In Progress'],
-    image: '/projects/project-4.svg',
+    image: '/projects/project-5.svg',
     link: '#',
     inDevelopment: true,
   },
